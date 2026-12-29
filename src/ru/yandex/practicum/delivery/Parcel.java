@@ -1,3 +1,5 @@
+package ru.yandex.practicum.delivery;
+
 public abstract class Parcel {
     private int weight;
     private String description;
@@ -51,7 +53,7 @@ public abstract class Parcel {
     }
 
     // Доставить
-    public void delivery() {
+    public void deliver() {
         System.out.println("Посылка " + description + " доставлена по адресу " + deliveryAddress + ".");
     }
 

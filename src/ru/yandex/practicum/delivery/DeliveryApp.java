@@ -1,3 +1,4 @@
+package ru.yandex.practicum.delivery;
 import java.util.Scanner;
 import java.util.List;
 import java.util.ArrayList;
@@ -6,9 +7,9 @@ public class DeliveryApp {
 
     private static final Scanner scanner = new Scanner(System.in);
     private static final List<Parcel> allParcels = new ArrayList<>();
-    private static final ParcelBox<Parcel> allStandardParcels = new ParcelBox<>(30);
-    private static final ParcelBox<Parcel> allFragileParcels = new ParcelBox<>(30);
-    private static final ParcelBox<Parcel> allPerishableParcels = new ParcelBox<>(30);
+    private static final ParcelBox<StandardParcel> allStandardParcels = new ParcelBox<>(30);
+    private static final ParcelBox<FragileParcel> allFragileParcels = new ParcelBox<>(30);
+    private static final ParcelBox<PerishableParcel> allPerishableParcels = new ParcelBox<>(30);
 
     public static void main(String[] args) {
         boolean running = true;
@@ -52,7 +53,6 @@ public class DeliveryApp {
 
     private static void addParcel() {
         // Подсказка: спросите тип посылки и необходимые поля, создайте объект и добавьте в allParcels
-        Parcel parcel;
         String typeOfParcel = typeMenu();
 
         System.out.println("Вес посылки:");
@@ -75,28 +75,27 @@ public class DeliveryApp {
 
         switch (typeOfParcel) {
             case "Стандартная":
-                parcel = new StandardParcel(weight, description, deliveryAddress, sendDay);
-                allStandardParcels.addParcels(parcel);
+                StandardParcel standardParcel = new StandardParcel(weight, description, deliveryAddress, sendDay);
+                addToBox(allStandardParcels, standardParcel);
                 break;
             case "Хрупкая":
-                parcel = new FragileParcel(weight, description, deliveryAddress, sendDay);
-                allFragileParcels.addParcels(parcel);
+                FragileParcel fragileParcel = new FragileParcel(weight, description, deliveryAddress, sendDay);
+                addToBox(allFragileParcels, fragileParcel );
                 break;
             case "Скоропортящаяся":
-                parcel = new PerishableParcel(weight, description, deliveryAddress, sendDay, timeToLive);
-                allPerishableParcels.addParcels(parcel);
+                PerishableParcel perishableParcel = new PerishableParcel(weight, description, deliveryAddress, sendDay, timeToLive);
+                addToBox(allPerishableParcels, perishableParcel );
                 break;
             default:
                 return;
         }
-        allParcels.add(parcel);
     }
 
     private static void sendParcels() {
         // Пройти по allParcels, вызвать packageItem() и deliver()
         for (Parcel p : allParcels) {
             p.packageItem();
-            p.delivery();
+            p.deliver();
         }
     }
 
@@ -112,22 +111,24 @@ public class DeliveryApp {
     // Вывод меню с типами, считывание ввода
     public static String typeMenu() {
         String typeOfParcel;
-        System.out.println("Напишите тип посылки (Стандартная, Хрупкая, Скоропортящаяся): ");
-        typeOfParcel = scanner.nextLine();
+        while (true) {
+            System.out.println("Напишите тип посылки (Стандартная, Хрупкая, Скоропортящаяся): ");
+            typeOfParcel = scanner.nextLine();
 
-        if (typeOfParcel.equals("Стандартная")
-                || typeOfParcel.equals("Хрупкая")
-                || typeOfParcel.equals("Скоропортящаяся")) {
-            return typeOfParcel;
-        } else {
-            return "Выбранный тип посылки не принимается! Выберите из доступных типов!";
+            if (typeOfParcel.equals("Стандартная")
+                    || typeOfParcel.equals("Хрупкая")
+                    || typeOfParcel.equals("Скоропортящаяся")) {
+                break;
+            } else {
+                System.out.println("Выбранный тип посылки не принимается! Выберите из доступных типов!");
+            }
         }
-
+        return typeOfParcel;
     }
 
     // Вывод содержимого выбранной коробки
     public static void showSelectedParcelBox(String typeOfParcel) {
-        ParcelBox<Parcel> selectedParcelBox;
+        ParcelBox<? extends Parcel> selectedParcelBox;
         switch (typeOfParcel) {
             case "Стандартная":
                 selectedParcelBox = allStandardParcels;
@@ -146,4 +147,12 @@ public class DeliveryApp {
         }
     }
 
+    private static <T extends Parcel> void addToBox(ParcelBox<T> box, T parcel) {
+        if (box.addParcelToBox(parcel)) {
+            box.addParcelToBox(parcel);
+            allParcels.add(parcel);
+        } else {
+            System.out.println("Превышен максимальный вес коробки");
+        }
+    }
 }

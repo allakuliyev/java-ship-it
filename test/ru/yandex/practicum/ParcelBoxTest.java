@@ -1,5 +1,10 @@
+package ru.yandex.practicum;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import ru.yandex.practicum.delivery.Parcel;
+import ru.yandex.practicum.delivery.ParcelBox;
+import ru.yandex.practicum.delivery.StandardParcel;
 
 public class ParcelBoxTest {
     private final ParcelBox<Parcel> parcelBox = new ParcelBox<>(25);
@@ -11,22 +16,22 @@ public class ParcelBoxTest {
 
     @Test
     public void shouldAddParcelWhenWeightIs10AndLimitIs25() {
-        parcelBox.addParcels(standardParcel2);
+        parcelBox.addParcelToBox(standardParcel2);
         Assertions.assertEquals(10, parcelBox.getCurrentBoxWeight());
     }
 
     @Test
     public void shouldNotAddLastParcelWhenWeightIs30AndLimitIs25() {
-        parcelBox.addParcels(standardParcel2);
-        parcelBox.addParcels(standardParcel3);
-        parcelBox.addParcels(standardParcel4);
+        parcelBox.addParcelToBox(standardParcel2);
+        parcelBox.addParcelToBox(standardParcel3);
+        parcelBox.addParcelToBox(standardParcel4);
         Assertions.assertEquals(20, parcelBox.getCurrentBoxWeight());
     }
     @Test
     public void shouldAddParcelWhenTotalWeightIsExactly25() {
-        parcelBox.addParcels(standardParcel2);
-        parcelBox.addParcels(standardParcel3);
-        parcelBox.addParcels(standardParcel1);
+        parcelBox.addParcelToBox(standardParcel2);
+        parcelBox.addParcelToBox(standardParcel3);
+        parcelBox.addParcelToBox(standardParcel1);
         Assertions.assertEquals(25, parcelBox.getCurrentBoxWeight());
     }
 }

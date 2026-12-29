@@ -1,5 +1,8 @@
+package ru.yandex.practicum;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import ru.yandex.practicum.delivery.PerishableParcel;
 
 public class PerishableParcelTest {
     private final PerishableParcel perishableParcel = new PerishableParcel(5, "Ice cream", "Moscow", 3, 15);

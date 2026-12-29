@@ -1,5 +1,8 @@
+package ru.yandex.practicum;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import ru.yandex.practicum.delivery.StandardParcel;
 
 public class StandardParcelTest {
 

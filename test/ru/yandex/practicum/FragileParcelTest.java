@@ -1,5 +1,7 @@
+package ru.yandex.practicum;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import ru.yandex.practicum.delivery.FragileParcel;
 
 public class FragileParcelTest {
     private final FragileParcel fragileParcel = new FragileParcel(3, "Glass", "Moscow", 4);

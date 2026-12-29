@@ -1,3 +1,4 @@
+package ru.yandex.practicum.delivery;
 public class PerishableParcel extends Parcel {
     protected int timeToLive;
 
